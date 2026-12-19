@@ -85,37 +85,30 @@ function setPlay(on){
  play.querySelector('span').textContent=label;
  play.querySelector('path').setAttribute('d',on?'M5 3H10V21H5ZM14 3H19V21H14Z':'M6 3L21 12 6 21Z');
 }
-let tourId=0;
-function stop(){tourId++;cancelAnimationFrame(frame);setPlay(false)}
+
+function stop(){cancelAnimationFrame(frame);setPlay(false)}
 function tour(){
  const max=document.documentElement.scrollHeight-innerHeight;
  if(scrollY>=max-3)scrollTo(0,0);
  if(!muted)music();
  setPlay(true);
- const session=++tourId;
+
  let time=performance.now(),from=scrollY;
- const functions=new Map();
- const stops=[q('header').offsetHeight-innerHeight*.86,...all('.arch>div,.entry,.stage,.portrait,.fan,.location,footer>div:first-child').map(el=>{
+ const scenes=new Set();
+ const stops=[q('header').offsetHeight-innerHeight*.86,...all('.arch>div,#timeline>h2,.festival,.stage,.countdown,.portrait,.fan,.location,footer .panorama').map(el=>{
  const rect=el.getBoundingClientRect(),pos=Math.min(max,rect.top+scrollY+rect.height/2-innerHeight*.5);
- if(el.matches('.entry'))functions.set(pos,el.href);
+ if(el.matches('.festival'))scenes.add(pos);
  return pos
  }),max].filter((v,i,a)=>v>from+12&&(!i||v>a[i-1]+12));
  let hold=from<10?1800:0;
- async function step(now){
+ function step(now){
   if(!running)return;
   const target=stops[0];
   if(target===undefined){stop();return}
   const t=clamp((now-time-hold)/Math.max(1800,(target-from)/innerHeight*3500));
   scrollTo(0,from+(target-from)*(.5-.5*Math.cos(Math.PI*t)));
   if(t===1){
-    from=stops.shift();time=now;hold=1450;
-    if(functions.has(from)&&location.protocol!=='file:'){
-     await switchPage(new URL(functions.get(from)),false);
-     await new Promise(resolve=>setTimeout(resolve,5700));
-     if(session!==tourId)return;
-     closeScene();
-     time=performance.now();hold=150;
-    }
+    from=stops.shift();time=now;hold=scenes.has(from)?5400:1450;
   }
   frame=requestAnimationFrame(step);
  }
@@ -135,10 +128,7 @@ photos.forEach(photo=>{
  photo.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();photo.click()}};
 });
 album.onclick=()=>album.close();
-const seal=q('#seal'),home=new URL('./',location.href),originalTitle=document.title;
-const view=document.createElement('div');
-view.id='festival-view';
-document.body.append(view);
+const seal=q('#seal'),home=new URL('./',location.href);
 function unseal(instant){
  document.body.classList.remove('sealed');
  if(instant||reduced.matches)seal.hidden=true;
@@ -155,46 +145,16 @@ else{
  for(const el of all('header,body>main,#controls'))el.inert=true;
  seal.onclick=()=>{scrollTo(0,0);unseal(false);music()};
 }
-let request=0;
-function closeScene(){
- view.replaceChildren();
- document.title=originalTitle;
- document.body.classList.remove('in-event');
- q('#again').before(sound);
- for(const el of all('header,body>main'))el.inert=false;
-}
-async function switchPage(url,push){
- const id=++request;
- const isHome=url.pathname===home.pathname||url.pathname===home.pathname+'index.html';
- if(isHome){
-  closeScene();
-  if(push)history.pushState({},'',url);
-  const section=q(url.hash||'#timeline');
-  if(section)section.scrollIntoView();
-  render();return;
- }
- try{
-  const res=await fetch(url);
-  if(!res.ok)throw Error('Missing page');
-  const doc=new DOMParser().parseFromString(await res.text(),'text/html');
-  if(id!==request)return;
-  const page=doc.querySelector('.festival');
-  if(!page)throw Error('Missing scene');
-  if(push)history.pushState({},'',url);
-  document.title=doc.title;
-  document.body.classList.add('in-event');
-  q('#controls').append(sound);
-  for(const el of all('header,body>main'))el.inert=true;
-  view.replaceChildren(page);
-  view.scrollTop=0;
-  page.querySelector('h1').tabIndex=-1;
-  page.querySelector('h1').focus({preventScroll:true});
- }catch{location.assign(url)}
-}
-document.addEventListener('click',e=>{
- const link=e.target.closest('.entry,.festival a');
- if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||location.protocol==='file:')return;
- e.preventDefault();stop();switchPage(new URL(link.href),true);
-});
-addEventListener('popstate',()=>{stop();switchPage(new URL(location.href),false)});
 
+const entrances=new IntersectionObserver(entries=>{
+ for(const {target,isIntersecting} of entries)if(isIntersecting){
+  target.classList.add('arrived');
+  entrances.unobserve(target);
+ }
+},{threshold:.16});
+all('#timeline .festival').forEach(section=>entrances.observe(section));
+all('.continue,.festival .address').forEach(link=>link.onclick=e=>{
+ e.preventDefault();
+ stop();
+ q(link.hash).scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
+});
