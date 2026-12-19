@@ -227,3 +227,7 @@ body.in-event #play{display:none}
 body.in-event #controls:has(#play[aria-pressed=true]) #play{display:flex;width:43px;padding:0}
 body.in-event #controls:has(#play[aria-pressed=true]) #play span{display:none}
 body.in-event:has(#play[aria-pressed=true]) .festival nav span{visibility:hidden}
+footer #sound{display:block;background:none;border:0;box-shadow:none;color:#863b29;font:13px Fine;width:auto;margin:0 auto 10px;text-decoration:underline}
+.festival nav span{margin-right:110px}
+.note,body.in-event #controls #sound{font:12px Fine;width:auto;height:40px;padding:0 14px}
+@media(max-width:420px){.festival nav span{visibility:hidden}}

@@ -60,10 +60,22 @@ function music(){
  song.play().catch(()=>sound.setAttribute('aria-label','Tap to play music'));
 }
 function audioState(){
+ sound.textContent=song.paused?'Play music':'Pause music';
  sound.setAttribute('aria-pressed',!song.paused);
  sound.setAttribute('aria-label',song.paused?'Play music':'Pause music');
 }
 song.onplay=song.onpause=audioState;
+audioState();
+music();
+function firstGesture(){
+ if(song.paused&&!muted)music();
+}
+document.addEventListener('click',e=>{
+ if(!e.target.closest('button'))firstGesture();
+},{once:true});
+document.addEventListener('touchend',e=>{
+ if(!e.target.closest('button'))firstGesture();
+},{once:true});
 sound.onclick=()=>{muted=!song.paused;muted?song.pause():music()};
 function setPlay(on){
  running=on;
@@ -148,6 +160,7 @@ function closeScene(){
  view.replaceChildren();
  document.title=originalTitle;
  document.body.classList.remove('in-event');
+ q('#again').before(sound);
  for(const el of all('header,body>main'))el.inert=false;
 }
 async function switchPage(url,push){
@@ -170,6 +183,7 @@ async function switchPage(url,push){
   if(push)history.pushState({},'',url);
   document.title=doc.title;
   document.body.classList.add('in-event');
+  q('#controls').append(sound);
   for(const el of all('header,body>main'))el.inert=true;
   view.replaceChildren(page);
   view.scrollTop=0;

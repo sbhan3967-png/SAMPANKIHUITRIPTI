@@ -95,15 +95,15 @@
  <div class="rise">
  <h2 id="heading">The countdown begins</h2>
  <div id="clock"><div><b></b>Days</div><div><b></b>Hours</div><div><b></b>Minutes</div><div><b></b>Seconds</div></div>
- <button id="again">Back to the beginning ↑</button>
+ <button id="sound" aria-pressed="false">Play music</button><button id="again">Back to the beginning ↑</button>
  </div>
  <div class="panorama"><img src="pond.webp" alt="A decorated elephant lifting a lotus in a palace pond"></div>
 </footer>
 </main>
-<dialog id="album"><button aria-label="Close photo">×</button><img alt=""></dialog><audio id="song" loop preload="metadata" src="song.mp3"></audio>
+<dialog id="album"><button aria-label="Close photo">×</button><img alt=""></dialog><audio id="song" loop autoplay preload="auto" src="song.mp3"></audio>
 <div id="controls">
  <button id="play" aria-label="Play invitation" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 3L21 12 6 21Z"/></svg><span>Play invitation</span></button>
- <button id="sound" aria-label="Play music" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M10 3L21 1V16A4 3.5 0 1 1 19 13V6L10 8V19A4 3.5 0 1 1 8 16V3Z"/><path class="mute" d="M2 2L22 22" stroke="currentColor" stroke-width="2"/></svg></button>
+ 
 </div>
 </body></html>
 
