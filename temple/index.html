@@ -10,7 +10,16 @@
 <link rel="stylesheet" href="temple.css">
 <script defer src="motion.js"></script>
 </head>
-<body>
+<body class="sealed">
+<button id="seal" aria-label="Open invitation and play music">
+<span class="mono lines">ST</span>
+<small>Wedding Invitation</small>
+<span class="sealNames">Tripti <i>&amp;</i> Sampan</span>
+<img src="../assets/scroll.webp" alt="Wedding scroll with Ganesha seal">
+<span class="when">17 – 18 January 2027</span>
+<span class="hashtag">#SampankihuiTripti</span>
+<small class="lines">Tap to open</small>
+</button>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="pink" x2="0" y2="1"><stop stop-color="#d04c55"/><stop offset="1" stop-color="#ffcdab"/></linearGradient>
 <path id="petal" d="M0 0Q-15-15 0-38Q15-15 0 0Z"/>
@@ -20,7 +29,7 @@
 <symbol id="crown" viewBox="0 0 1000 204"><path d="M3 205Q2 131 85 133Q98 66 192 88Q240 20 327 55Q395 -5 459 27L500 4L541 27Q605 -5 673 55Q760 20 808 88Q902 66 915 133Q998 131 997 205" stroke="currentColor" fill="#fffaf1" stroke-width="6"/></symbol>
 </defs></svg>
 <header id="start">
-  <div class="scene"><img id="temple" src="temple.webp" alt="The couple walking hand in hand toward a golden temple"></div>
+  <div class="scene"><img id="temple" src="temple.webp" alt="A couple walking toward a golden temple at sunrise"></div>
   <div class="corner" aria-hidden="true"><div class="flowers"></div><div class="drop"></div></div>
   <div class="corner right" aria-hidden="true"><div class="flowers"></div><div class="drop"></div></div>
   <div class="names">
@@ -54,18 +63,16 @@
 <section id="timeline">
  <h2 class="rise">Wedding Celebration Timeline</h2>
  <div class="lines ornament">✦</div>
- <div class="cards">
- <article><small>17 January · 11 AM</small><h3>Jashn-E-Mendhi</h3><em>Let’s kick off the festival</em><p>Followed by lunch<br>at C Block Hall</p></article>
- <article><small>17 January · 6 PM</small><h3>Rhythms of Love</h3><strong>Engagement &amp; Sangeet</strong><em>An evening of music and dance</em><p>Followed by dinner<br>at D Block Hall</p></article>
- <article><small>18 January · 9 AM</small><h3>Rangi Saari</h3><strong>Haldi ceremony</strong><em>Pamper the couple with some love</em><p>Followed by lunch<br>by the poolside</p></article>
- <article><small>18 January · 6 PM</small><h3>Vowed to Forever</h3><strong>Wedding ceremony</strong><em>Shower the couple with your blessings</em><p>Followed by dinner<br>at the Wedding Lawn</p></article>
- </div>
+ <nav class="directory"><a class="entry rise mehndi" href="mehndi.html"><span><small>17 January 2027 · 11 AM</small><b>Jashn-E-Mendhi</b></span><span aria-hidden="true">→</span></a>
+<a class="entry rise sangeet" href="sangeet.html"><span><small>17 January 2027 · 6 PM</small><b>Rhythms of Love</b></span><span aria-hidden="true">→</span></a>
+<a class="entry rise haldi" href="haldi.html"><span><small>18 January 2027 · 9 AM</small><b>Rangi Saari</b></span><span aria-hidden="true">→</span></a>
+<a class="entry rise wedding" href="wedding.html"><span><small>18 January 2027 · 6 PM</small><b>Vowed to Forever</b></span><span aria-hidden="true">→</span></a></nav>
  <svg class="lotus rise"><use href="#lotus"/></svg>
  <div class="stage"><img src="mandap.webp" alt="A rose-covered gold mandap draped in red silk"><span>ST</span></div>
 </section>
 <section id="couple">
  <h2 class="rise">Meet the<br><span>Bride &amp; Groom</span></h2>
- <div class="portrait rise"><img src="attire.webp" alt="Sampan and Tripti in ivory and red wedding attire"><img src="photo0.webp" alt=""></div><div class="rise"><div class="lines hand">Tripti &amp; Sampan</div>
+ <div class="portrait rise"><img src="couple.webp" alt="Tripti and Sampan in green and gold"></div><div class="rise"><div class="lines hand">Tripti &amp; Sampan</div>
  <p>Two days in Jim Corbett, from the first strokes of mehndi to our wedding vows. We can’t wait to celebrate with you.</p>
  <h3>#SampankihuiTripti</h3></div>
  <div class="fan">
@@ -73,7 +80,7 @@
  <div>Almost time<br>to celebrate</div>
  </div>
 </section>
-<section id="venue" class="rise">
+<div class="twilight"><section id="venue" class="rise">
  <svg class="lotus"><use href="#lotus"/></svg>
  <h2>Looking forward to seeing you</h2>
  <div class="location">
@@ -83,7 +90,7 @@
  <p>Awaiting your presence<br><b>Gupta Family</b></p>
  <p><a href="tel:+919811258666">9811258666</a> &nbsp;·&nbsp; <a href="tel:+918448837448">8448837448</a></p></div>
  </div>
-</section>
+</section></div>
 <footer>
  <div class="rise">
  <h2 id="heading">The countdown begins</h2>
@@ -99,4 +106,5 @@
  <button id="sound" aria-label="Play music" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M10 3L21 1V16A4 3.5 0 1 1 19 13V6L10 8V19A4 3.5 0 1 1 8 16V3Z"/><path class="mute" d="M2 2L22 22" stroke="currentColor" stroke-width="2"/></svg></button>
 </div>
 </body></html>
+
 
